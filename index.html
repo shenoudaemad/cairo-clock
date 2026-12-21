@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ساعة مصر: كل مرة اتغيرت الساعة من ١٩٤٠</title>
+<meta name="description" content="سجل كامل لتغييرات التوقيت في مصر من ١٩٤٠: ١٤٤ تغيير، ثلاث مرات إلغاء للتوقيت الصيفي، والتغيير الجاي.">
+<style>
+  :root{--ink:#1a1712;--ink2:#5a5348;--line:#e6e0d6;--bg:#fbf9f5;--card:#fff;--amber:#a86a12;--amber2:#7d4c05;--slate:#2f4a5e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  html[data-lang="en"] body{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px;gap:12px}
+  .brand{font-weight:700;font-size:15px;color:var(--amber2)}
+  .brand .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--amber);margin-inline-end:7px;vertical-align:middle}
+  button.lang{background:#fff;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  button.lang:hover{border-color:var(--amber);color:var(--amber)}
+  .hero{padding:22px 0 4px}
+  .kicker{margin:0 0 6px;font-size:14px;color:var(--ink2)}
+  .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;line-height:1}
+  .big .num{font-size:88px;font-weight:800;color:var(--amber2);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .big .unit{font-size:21px;color:var(--ink2);font-weight:600}
+  .lede{margin:14px 0 0;font-size:19px;max-width:660px}
+  .lede b{color:var(--amber2)}
+  .note{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card .lab{font-size:12.5px;color:var(--ink2);margin:0}
+  .card .val{font-size:23px;font-weight:700;margin:4px 0 0;font-variant-numeric:tabular-nums}
+  .card .sub{font-size:12.5px;color:var(--ink2);margin:2px 0 0}
+  .card.next .val{color:var(--amber2)}
+  .claim{margin:22px 0 0;background:#fdf4e3;border:1px solid #f0dfbc;border-radius:14px;padding:16px 18px;font-size:15.5px}
+  .claim b{color:var(--amber2)}
+  section.chart{margin:28px 0 0}
+  h2{font-size:16px;margin:0 0 4px;font-weight:700}
+  .sub2{font-size:13px;color:var(--ink2);margin:0 0 10px}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:14px;direction:ltr}
+  table{width:100%;border-collapse:collapse;margin:10px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+  th,td{padding:9px 12px;text-align:start;border-bottom:1px solid #f1ece2;font-variant-numeric:tabular-nums}
+  th{background:#f7f3ec;font-weight:600;font-size:13px;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  td.dir{font-weight:700}
+  td.fwd{color:var(--amber2)}
+  td.back{color:var(--slate)}
+  .limits{margin:30px 0 0;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--ink2)}
+  .limits h2{font-size:14px;color:var(--ink)}
+  .limits ul{margin:6px 0 0;padding-inline-start:20px}
+  .limits li{margin:5px 0}
+  .src{margin:16px 0 0;font-size:12.5px;color:var(--ink2)}
+  .src a{color:var(--amber2)}
+  html[data-lang="ar"] .en{display:none}
+  html[data-lang="en"] .ar{display:none}
+  html[data-lang="en"] .en{display:revert}
+  @media (max-width:640px){.big .num{font-size:60px}.cards{grid-template-columns:1fr}.lede{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand"><span class="dot"></span><span class="ar">ساعة مصر</span><span class="en">Egypt's clock</span></span>
+    <button class="lang" id="langbtn" type="button">English</button>
+  </header>
+
+  <section class="hero">
+    <p class="kicker ar">مرات تغيير الساعة في مصر من ١٩٤٠ لحد النهاردة</p>
+    <p class="kicker en">Clock changes in Egypt from 1940 to today</p>
+    <div class="big"><span class="num" id="count">&mdash;</span><span class="unit ar">مرة</span><span class="unit en">changes</span></div>
+    <p class="lede ar"><b><span id="fwd">&mdash;</span> مرة قدّمت الساعة</b> و<b><span id="back">&mdash;</span> مرة أخّرتها</b>. ومصر لغت التوقيت الصيفي <b>٣ مرات</b> ورجعت تاني كل مرة.</p>
+    <p class="lede en"><b><span id="fwd-en">&mdash;</span> times the clock went forward</b> and <b><span id="back-en">&mdash;</span> times back</b>. Egypt abolished daylight saving <b>three times</b> — and brought it back each time.</p>
+    <p class="note ar">الأرقام من قاعدة بيانات المناطق الزمنية (IANA tz)، سجل القاهرة الرسمي.</p>
+    <p class="note en">Figures come from the IANA time zone database, the Cairo record.</p>
+  </section>
+
+  <div class="cards">
+    <div class="card next">
+      <p class="lab ar">التغيير الجاي</p><p class="lab en">Next change</p>
+      <p class="val" id="nextval">&mdash;</p>
+      <p class="sub ar" id="nextsub-ar">&mdash;</p><p class="sub en" id="nextsub-en">&mdash;</p>
+    </div>
+    <div class="card">
+      <p class="lab ar">أطول فترة من غير توقيت صيفي</p><p class="lab en">Longest stretch without daylight saving</p>
+      <p class="val" id="gapval">&mdash;</p>
+      <p class="sub ar" id="gapsub-ar">&mdash;</p><p class="sub en" id="gapsub-en">&mdash;</p>
+    </div>
+    <div class="card">
+      <p class="lab ar">أطول توقيت صيفي في سنة واحدة</p><p class="lab en">Longest daylight saving in one year</p>
+      <p class="val" id="maxval">&mdash;</p>
+      <p class="sub ar" id="maxsub-ar">&mdash;</p><p class="sub en" id="maxsub-en">&mdash;</p>
+    </div>
+  </div>
+
+  <p class="claim ar">مصر مش بتغيّر الساعة كل سنة بنفس الحماس: من ١٩٥٧ لـ٢٠١٠ كان التوقيت الصيفي شبه ثابت، وبعدها بقى قرار كل شوية. ثلاث فترات وقف: <b>من ١٩٤٦ لـ١٩٥٦</b>، و<b>من ٢٠١١ لـ٢٠١٣</b> بعد الثورة، و<b>من ٢٠١٥ لـ٢٠٢٢</b> — ورجع في ٢٠٢٣ بصيفي أطول من الأول.</p>
+  <p class="claim en">Egypt has not changed its clock with the same enthusiasm every year: from 1957 to 2010 daylight saving was near-permanent, and after that it became a decision taken and undone. Three pauses: <b>1946–1956</b>, <b>2011–2013</b> after the revolution, and <b>2015–2022</b> — then back in 2023, with a longer summer than before.</p>
+
+  <section class="chart">
+    <h2 class="ar">أيام التوقيت الصيفي في كل سنة، ١٩٤٠ → ٢٠٣١</h2>
+    <h2 class="en">Days of daylight saving in each year, 1940 → 2031</h2>
+    <p class="sub2 ar">العمود بيبان لما الساعة كانت متقدمة ساعة. الفراغات هي سنين من غير توقيت صيفي.</p>
+    <p class="sub2 en">A bar means the clock was an hour ahead that year. Gaps are years without daylight saving.</p>
+    <svg id="chart" viewBox="0 0 800 320" role="img" aria-label="Days of daylight saving in Egypt by year"></svg>
+  </section>
+
+  <section>
+    <h2 class="ar">التغييرات الجاية</h2><h2 class="en">The next changes</h2>
+    <table>
+      <thead><tr>
+        <th class="ar">التاريخ</th><th class="en">Date</th>
+        <th class="ar">الساعة المحلية</th><th class="en">Local time</th>
+        <th class="ar">الاتجاه</th><th class="en">Direction</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <section class="limits">
+    <h2 class="ar">حدود</h2><h2 class="en">Limits</h2>
+    <ul class="ar">
+      <li>المصدر قاعدة بيانات المناطق الزمنية (IANA tz) لسجل القاهرة. هي المرجع اللي بيستخدمه كل نظام تشغيل، بس مش سجل حكومي حرفي.</li>
+      <li>التغييرات المستقبلية (٢٠٢٧ وما بعدها) مبنية على القانون الحالي: من آخر جمعة في أبريل لآخر خميس في أكتوبر. أي تعديل قانوني بيغيّرها.</li>
+      <li>السجل بيبدأ ١٩٤٠. مصر غيّرت الساعة قبل كده كمان، بس الفترة دي مش محسوبة هنا.</li>
+      <li>أيام التوقيت الصيفي محسوبة بالساعة القياسية ٢ (UTC+2) والصيفي ٣ (UTC+3)؛ سنين الحرب في الأربعينات كانت أطول بكتير من النهاردة.</li>
+    </ul>
+    <ul class="en">
+      <li>Source: the IANA time zone database, Cairo record. It is what every operating system uses, but it is not a verbatim government log.</li>
+      <li>Future changes (2027 onward) follow the current law: last Friday of April to last Thursday of October. A legal change moves them.</li>
+      <li>The record starts in 1940. Egypt changed its clock earlier too; that period is not counted here.</li>
+      <li>Days are counted against standard time UTC+2 and summer time UTC+3; the wartime years of the 1940s ran far longer than today's.</li>
+    </ul>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
