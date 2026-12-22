@@ -14,6 +14,19 @@
 
 عربي وإنجليزي بزرار واحد. مفيش API ولا مفتاح ولا شبكة.
 
+## الصور
+
+![cairo-clock live page, Arabic](assets/cairo-clock-live-ar.png)
+*الصفحة الحية: ١٤٤ تغيير والتغيير الجاي.*
+
+![cairo-clock next changes, English](assets/cairo-clock-next-changes-en.png)
+*الأداة شغالة بالإنجليزي: جدول التغييرات الستة الجاية.*
+
+![cairo-clock chart](assets/cairo-clock-chart.png)
+*رسم بياني من نفس أرقام `data.js`: أيام التوقيت الصيفي في كل سنة من ١٩٤٠ لـ٢٠٣١.*
+
+*Screenshots of the live page and the next-changes table, plus a chart drawn from the same `data.js` numbers.*
+
 ## من فين الأرقام
 
 قاعدة بيانات المناطق الزمنية (IANA tz) — سجل `Africa/Cairo`. `model.py` بيقرأ السجل من النظام، يلاقي كل تغيير في فرق التوقيت عن UTC، ويحسب أيام التوقيت الصيفي في كل سنة، وبعدها بيكتب `data.js`. الصفحة بتعرض بس؛ مفيش حساب في المتصفح.
